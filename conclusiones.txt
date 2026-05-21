@@ -1,0 +1,64 @@
+CONCLUSIONES DEL EJERCICIO
+
+1. Se implementó correctamente una solución
+de automatización API utilizando Karate DSL.
+
+2. El framework permitió automatizar de forma simple
+y eficiente el flujo completo solicitado:
+
+- Creación de mascota
+- Consulta por ID
+- Actualización de datos
+- Consulta por status
+
+3. Karate DSL facilitó considerablemente
+la implementación debido a sus características nativas:
+
+- Manejo de requests HTTP
+- Validaciones JSON
+- Assertions integradas
+- Manejo de variables
+- Reportes automáticos
+
+4. Se utilizaron variables dinámicas para reutilizar
+el ID de la mascota durante todo el flujo de prueba,
+permitiendo encadenar correctamente las operaciones.
+
+5. Durante la implementación se presentó un inconveniente
+relacionado con la detección automática del runner por Maven.
+
+Inicialmente los tests compilaban correctamente,
+pero no se ejecutaban debido a que el runner no cumplía
+con el patrón esperado por Surefire.
+
+La solución consistió en:
+
+- Renombrar el runner a PetStoreTest.java
+- Configurar correctamente la ruta del feature file
+
+6. También se presentó un problema relacionado con
+la ubicación del archivo .feature.
+
+Karate intentaba localizar el feature en una ruta incorrecta:
+
+runners/features/petstore.feature
+
+Esto se solucionó utilizando:
+
+Karate.run("classpath:features/petstore.feature");
+
+7. Se validó correctamente la respuesta del API
+en cada operación mediante assertions sobre:
+
+- status code
+- id
+- nombre
+- status de mascota
+
+8. Karate generó reportes automáticos con:
+
+- evidencias
+- requests
+- responses
+- tiempos de ejecución
+- resultados detallados
